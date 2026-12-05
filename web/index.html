@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112738">
+  <title>CCTV Design Toolkit</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <h1>CCTV Design Toolkit</h1>
+        <p>Camera coverage, recording capacity and PoE budgeting</p>
+      </div>
+      <a href="/docs" class="api-link">API documentation <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="panel editor" aria-label="Design inputs">
+      <form id="design-form">
+        <div class="editor-heading">
+          <h2>Design inputs</h2>
+          <button type="button" id="load-example" class="button secondary">Load example</button>
+        </div>
+        <section class="editor-section" aria-labelledby="settings-heading">
+          <h3 id="settings-heading">Recording settings</h3>
+          <label class="field">Project name
+            <input name="name" maxlength="100" required>
+          </label>
+          <div class="field-grid settings-grid">
+            <label class="field">Retention (days)
+              <input name="retention_days" type="number" min="1" max="3650" required>
+            </label>
+            <label class="field">Hours per day
+              <input name="recording_hours_per_day" type="number" min="0.01" max="24" step="any" required>
+            </label>
+            <label class="field">Storage margin (%)
+              <input name="storage_margin_percent" type="number" min="0" max="1000" step="any" required>
+            </label>
+          </div>
+        </section>
+        <section class="editor-section" aria-labelledby="switch-heading">
+          <div class="section-heading">
+            <h3 id="switch-heading">PoE switches</h3>
+            <button type="button" id="add-switch" class="button secondary">+ Add switch</button>
+          </div>
+          <div class="entry-list" id="switch-inputs"></div>
+        </section>
+        <section class="editor-section" aria-labelledby="camera-heading">
+          <div class="section-heading">
+            <h3 id="camera-heading">Cameras</h3>
+            <button type="button" id="add-camera" class="button secondary">+ Add camera</button>
+          </div>
+          <div class="entry-list" id="camera-inputs"></div>
+        </section>
+        <div class="editor-actions">
+          <button id="calculate" class="button primary" type="submit">Calculate design</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </aside>
+
+    <section class="results" aria-labelledby="project-heading">
+      <div class="report-heading">
+        <div>
+          <h2 id="project-heading">Design results</h2>
+          <p id="project-details">Coverage checks use IEC 62676-4:2014 DORI.</p>
+        </div>
+        <button type="button" id="export" class="button primary" disabled><span aria-hidden="true">↓</span> Export Excel</button>
+      </div>
+      <p class="stale-notice" id="stale-notice" hidden>Inputs changed. Calculate again to refresh this report.</p>
+      <div id="report" hidden>
+        <div class="metrics" id="metrics" aria-label="Project totals"></div>
+        <section class="panel output-panel" aria-labelledby="schedule-heading">
+          <div class="output-heading">
+            <h3 id="schedule-heading">Camera schedule</h3>
+            <p>Coverage uses horizontal field of view at the target distance.</p>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Camera schedule table">
+            <table>
+              <thead><tr>
+                <th scope="col">Camera</th><th scope="col">Scene width</th><th scope="col">Density</th>
+                <th scope="col">Achieved DORI</th><th scope="col">Target check</th>
+                <th scope="col">Bitrate</th><th scope="col">Storage</th>
+              </tr></thead>
+              <tbody id="schedule"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel output-panel" aria-labelledby="budget-heading">
+          <div class="output-heading">
+            <h3 id="budget-heading">Switch PoE budgets</h3>
+            <p>Checks total watts, available ports and each camera’s port limit.</p>
+          </div>
+          <div id="budgets" class="budgets"></div>
+        </section>
+      </div>
+      <section class="panel output-panel reference" aria-labelledby="dori-heading">
+        <div class="output-heading">
+          <h3 id="dori-heading">DORI thresholds</h3>
+          <p>IEC 62676-4:2014 · Minimum horizontal pixel density</p>
+        </div>
+        <dl>
+          <div><dt>Detection</dt><dd>25 px/m</dd></div>
+          <div><dt>Observation</dt><dd>62.5 px/m</dd></div>
+          <div><dt>Recognition</dt><dd>125 px/m</dd></div>
+          <div><dt>Identification</dt><dd>250 px/m</dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
