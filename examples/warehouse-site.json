@@ -1,0 +1,37 @@
+{
+  "name": "Al Wadi Logistics Yard",
+  "retention_days": 30,
+  "recording_hours_per_day": 24,
+  "storage_margin_percent": 20,
+  "switches": [
+    {"id": "SW-01", "model": "Managed 8-port PoE+", "poe_ports": 8, "poe_budget_w": 90, "max_port_w": 30},
+    {"id": "SW-02", "model": "Managed 4-port PoE+", "poe_ports": 4, "poe_budget_w": 45, "max_port_w": 30}
+  ],
+  "cameras": [
+    {
+      "id": "G-01", "location": "Main gate", "model": "8 MP outdoor varifocal",
+      "width_px": 3840, "height_px": 2160, "hfov_deg": 90, "distance_m": 6,
+      "fps": 20, "bitrate_mbps": 8, "target": "Identification", "switch_id": "SW-01", "poe_w": 18
+    },
+    {
+      "id": "W-01", "location": "Warehouse loading bay A", "model": "4 MP indoor dome",
+      "width_px": 2560, "height_px": 1440, "hfov_deg": 90, "distance_m": 10,
+      "fps": 15, "bits_per_pixel_frame": 0.08, "target": "Recognition", "switch_id": "SW-01", "poe_w": 12
+    },
+    {
+      "id": "W-02", "location": "Warehouse loading bay B", "model": "4 MP indoor dome",
+      "width_px": 2560, "height_px": 1440, "hfov_deg": 90, "distance_m": 10,
+      "fps": 15, "bits_per_pixel_frame": 0.08, "target": "Recognition", "switch_id": "SW-01", "poe_w": 12
+    },
+    {
+      "id": "P-01", "location": "North perimeter fence", "model": "2 MP outdoor bullet",
+      "width_px": 1920, "height_px": 1080, "hfov_deg": 90, "distance_m": 20,
+      "fps": 12, "bitrate_mbps": 2.5, "target": "Detection", "switch_id": "SW-02", "poe_w": 9
+    },
+    {
+      "id": "P-02", "location": "East perimeter fence", "model": "2 MP outdoor bullet",
+      "width_px": 1920, "height_px": 1080, "hfov_deg": 90, "distance_m": 20,
+      "fps": 12, "bitrate_mbps": 2.5, "target": "Detection", "switch_id": "SW-02", "poe_w": 9
+    }
+  ]
+}
