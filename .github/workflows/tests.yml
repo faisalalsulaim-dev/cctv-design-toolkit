@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: pip
@@ -42,7 +42,7 @@ jobs:
             http://127.0.0.1:8000/api/example > /dev/null
           python tests/browser_smoke.py
       - name: Upload the example calculator screenshot
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: calculator-screenshot
           path: calculator.png
