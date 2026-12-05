@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Test calculations, API, and Excel export
+        run: python -m pytest -q
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Exercise the calculator in Chromium
+        run: |
+          python -m uvicorn cctv.main:app --host 127.0.0.1 --port 8000 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8000/api/example > /dev/null
+          python tests/browser_smoke.py
+      - name: Upload the example calculator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-screenshot
+          path: calculator.png
+          if-no-files-found: error
+          retention-days: 7
