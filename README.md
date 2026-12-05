@@ -1,6 +1,16 @@
 # CCTV Design Toolkit
 
+[![Tests](https://github.com/faisalalsulaim-dev/cctv-design-toolkit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/faisalalsulaim-dev/cctv-design-toolkit/actions/workflows/tests.yml)
+
 A browser-based calculator for preliminary CCTV design and tender schedules. Enter camera stream specifications, lens coverage, recording assumptions and PoE assignments to size the design and export an Excel workbook.
+
+## Example output
+
+![CCTV calculator showing the warehouse project's camera schedule, recording storage, and PoE budgets](docs/images/calculator.png)
+
+The exported workbook includes a bill of quantities for the five cameras, two PoE switches and the required recording capacity. [Download the example workbook](examples/warehouse-site.xlsx).
+
+![Bill of Quantities worksheet from the sample Excel export](docs/images/excel-bill-of-quantities.png)
 
 ## Run locally
 
@@ -78,6 +88,8 @@ python -m pytest -q
 ```
 
 Use the virtual environment's Python, as in the setup commands. The suite runs the three hand-calculated cases through the API and checks DORI boundaries, project totals, PoE overloads, input validation and the generated Excel workbook.
+
+GitHub Actions runs the suite on pushes and pull requests targeting `main`. It also opens the warehouse example in Chromium and checks that the Excel workbook downloads with the expected sheets.
 
 ## API
 
