@@ -106,3 +106,7 @@ Both POST endpoints accept the same JSON design. The frontend is served by FastA
 - [IEC 62676-4:2014](https://webstore.iec.ch/en/publication/7353)
 - [IEC 62676-4:2025](https://webstore.iec.ch/en/publication/83425)
 - [Axis white paper on pixel density under IEC 62676-4:2014](https://whitepapers.axis.com/en-us/pixel-density-based-on-iec-62676-4-2014)
+
+## License
+
+[MIT](LICENSE)
